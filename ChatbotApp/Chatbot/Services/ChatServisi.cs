@@ -11,7 +11,10 @@ namespace Chatbot.Services
     {
         private readonly HttpClient _httpIstemcisi;
         private readonly List<ChatMesaji> _konusmaGecmisi;
-        private readonly string _modelAdi = "qwen2.5:3b";
+        private string _modelAdi = "qwen2.5:3b";
+        private string _sistemTalimat = "Sen yardımcı, anlaşılır ve Türkçe konuşan bir yapay zeka asistanısın.";
+        public IReadOnlyList<ChatMesaji> KonusmaGecmisi => _konusmaGecmisi.AsReadOnly();
+        public string ModelAdi => _modelAdi;
 
         public ChatServisi()
         {
@@ -24,6 +27,18 @@ namespace Chatbot.Services
             _konusmaGecmisi = new List<ChatMesaji>();
         }
 
+        public void ModelSec(string modelAdi)
+        {
+            if (string.IsNullOrWhiteSpace(modelAdi)) throw new ArgumentException("Model adı boş olamaz.");
+
+            _modelAdi = modelAdi;
+        }
+
+        public void SistemTalimatiniAyarla(string talimat)
+        {
+            _sistemTalimat = talimat;
+        }
+
         public async Task<string> MesajGonderAsync(string mesaj)
         {
             if (string.IsNullOrWhiteSpace(mesaj)) throw new ArgumentException("Mesaj boş olamaz.");
@@ -34,7 +49,13 @@ namespace Chatbot.Services
 
             try
             {
-                var istekGovdesi = new { model = _modelAdi, messages = _konusmaGecmisi, stream = false };
+                var gonderilecekMesajlar  = new List <ChatMesaji>();
+
+                if (string.IsNullOrWhiteSpace(_sistemTalimat)) gonderilecekMesajlar.Add(new ChatMesaji("system", _sistemTalimat));
+
+                gonderilecekMesajlar.AddRange(_konusmaGecmisi);
+
+                var istekGovdesi = new { model = _modelAdi, messages = gonderilecekMesajlar, stream = false };
 
                 var yanit = await _httpIstemcisi.PostAsJsonAsync("api/chat", istekGovdesi);
 
@@ -55,6 +76,11 @@ namespace Chatbot.Services
                 _konusmaGecmisi.Remove(kullaniciMesaji);
                 throw;
             }
+        }
+
+        public void GecmisiTemizle()
+        {
+            _konusmaGecmisi.Clear();
         }
 
         private class OllamaYaniti

@@ -13,6 +13,11 @@ namespace Chatbot.Models
         [JsonPropertyName("content")]
         public string Icerik { get; set; }
 
+        public ChatMesaji()
+        {
+
+        }
+
         public ChatMesaji(string rol, string icerik)
         {
             Rol = rol;
