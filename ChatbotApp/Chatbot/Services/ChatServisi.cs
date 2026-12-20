@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Net.Http.Json;
 using System.Text;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace Chatbot.Services
@@ -81,6 +82,28 @@ namespace Chatbot.Services
         public void GecmisiTemizle()
         {
             _konusmaGecmisi.Clear();
+        }
+
+        public void GecmisiKaydet(string dosyaYolu)
+        {
+            var secenekler = new JsonSerializerOptions { WriteIndented = true };
+
+            string json = JsonSerializer.Serialize(_konusmaGecmisi, secenekler);
+
+            File.WriteAllText(dosyaYolu, json);
+        }
+
+        public void GecmisiYukle(string dosyaYolu)
+        {
+            string json = File.ReadAllText(dosyaYolu);
+
+            var kayitliMesajlar = JsonSerializer.Deserialize<List<ChatMesaji>>(json);
+
+            if (kayitliMesajlar == null || kayitliMesajlar.Any(m => m.Rol != "user" && m.Rol != "assistant")) throw new Exception("Sohbet dosyasının içeriği geçersiz.");
+
+            _konusmaGecmisi.Clear();
+
+            _konusmaGecmisi.AddRange(kayitliMesajlar);
         }
 
         private class OllamaYaniti
