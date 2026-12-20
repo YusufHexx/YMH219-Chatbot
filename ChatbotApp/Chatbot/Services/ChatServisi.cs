@@ -11,7 +11,7 @@ namespace Chatbot.Services
     {
         private readonly HttpClient _httpIstemcisi;
         private readonly List<ChatMesaji> _konusmaGecmisi;
-        private readonly string _modelAdi = "";
+        private readonly string _modelAdi = "qwen2.5:3b";
 
         public ChatServisi()
         {

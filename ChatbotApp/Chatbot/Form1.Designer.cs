@@ -28,12 +28,66 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            rtbSohbet = new RichTextBox();
+            txtMesaj = new TextBox();
+            btnGonder = new Button();
+            lblDurum = new Label();
+            SuspendLayout();
+            // 
+            // rtbSohbet
+            // 
+            rtbSohbet.Location = new Point(12, 34);
+            rtbSohbet.Name = "rtbSohbet";
+            rtbSohbet.Size = new Size(459, 352);
+            rtbSohbet.TabIndex = 0;
+            rtbSohbet.Text = "";
+            // 
+            // txtMesaj
+            // 
+            txtMesaj.Location = new Point(12, 391);
+            txtMesaj.Name = "txtMesaj";
+            txtMesaj.Size = new Size(378, 23);
+            txtMesaj.TabIndex = 1;
+            // 
+            // btnGonder
+            // 
+            btnGonder.Location = new Point(396, 391);
+            btnGonder.Name = "btnGonder";
+            btnGonder.Size = new Size(75, 23);
+            btnGonder.TabIndex = 2;
+            btnGonder.Text = "Gönder";
+            btnGonder.UseVisualStyleBackColor = true;
+            btnGonder.Click += btnGonder_Click;
+            // 
+            // lblDurum
+            // 
+            lblDurum.AutoSize = true;
+            lblDurum.Location = new Point(359, 15);
+            lblDurum.Name = "lblDurum";
+            lblDurum.Size = new Size(34, 15);
+            lblDurum.TabIndex = 3;
+            lblDurum.Text = "Hazır";
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(493, 439);
+            Controls.Add(lblDurum);
+            Controls.Add(btnGonder);
+            Controls.Add(txtMesaj);
+            Controls.Add(rtbSohbet);
+            Name = "Form1";
             Text = "Form1";
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
+
+        private RichTextBox rtbSohbet;
+        private TextBox txtMesaj;
+        private Button btnGonder;
+        private Label lblDurum;
     }
 }
