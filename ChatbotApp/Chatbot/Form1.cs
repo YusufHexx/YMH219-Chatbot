@@ -10,6 +10,17 @@ namespace Chatbot
             InitializeComponent();
 
             _chatServisi = new ChatServisi();
+
+            cmbModel.Items.AddRange(new object[]
+            {
+                "qwen2.5:3b", "gemma3:4b", "llama3.2:3b"
+            });
+            cmbModel.SelectedIndex = 0;
+
+            _chatServisi.ModelSec(cmbModel.SelectedItem.ToString()!);
+
+            txtSistemTalimat.Text = "Sen yardımcı, anlaşılır ve Türkçe konuşan bir yapay zeka asistanısın.";
+
             lblDurum.Text = "Hazır";
 
         }
@@ -18,7 +29,7 @@ namespace Chatbot
         {
             string mesaj = txtMesaj.Text.Trim();
 
-            if(string.IsNullOrWhiteSpace(mesaj))
+            if (string.IsNullOrWhiteSpace(mesaj))
             {
                 MessageBox.Show("Lütfen bir mesaj yazın.");
                 return;
@@ -27,7 +38,7 @@ namespace Chatbot
             btnGonder.Enabled = false;
             txtMesaj.Enabled = false;
 
-            lblDurum.Text = "Bot yanıt hazırlıyor...";
+            lblDurum.Text = "Yanıt hazırlıyor...";
 
             rtbSohbet.AppendText("Sen: " + mesaj + Environment.NewLine + Environment.NewLine);
 
@@ -35,9 +46,11 @@ namespace Chatbot
 
             try
             {
-                string botYaniti = await _chatServisi.MesajGonderAsync(mesaj);
+                _chatServisi.SistemTalimatiniAyarla(txtSistemTalimat.Text);
 
-                rtbSohbet.AppendText("Bot: " + botYaniti + Environment.NewLine + Environment.NewLine);
+                string yanit = await _chatServisi.MesajGonderAsync(mesaj);
+
+                rtbSohbet.AppendText("Bot: " + yanit + Environment.NewLine + Environment.NewLine);
 
                 lblDurum.Text = "Yanıt alındı.";
             }
@@ -65,6 +78,90 @@ namespace Chatbot
         {
             _chatServisi.Dispose();
             base.OnFormClosed(e);
+        }
+
+        private void btnKaydet_Click(object? sender, EventArgs e)
+        {
+            using (SaveFileDialog kaydetPenceresi = new SaveFileDialog())
+            {
+                kaydetPenceresi.Filter = "JSON Dosyası (*.json)|*.json";
+
+                kaydetPenceresi.FileName = "sohbet.json";
+                
+                if(kaydetPenceresi.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        _chatServisi.GecmisiKaydet(kaydetPenceresi.FileName);
+                        MessageBox.Show("Sohbet geçmişi kaydedildi.");
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Kayıt hatası: " + ex.Message);
+                    }
+                }
+            }
+        }
+
+        private void btnYukle_Click(object? sender, EventArgs e)
+        {
+            using (OpenFileDialog acPenceresi = new OpenFileDialog())
+            {
+                acPenceresi.Filter = "JSON Dosyası (*.json)|*.json";
+
+                if(acPenceresi.ShowDialog()== DialogResult.OK)
+                {
+                    try
+                    {
+                        _chatServisi.GecmisiYukle(acPenceresi.FileName);
+
+                        SohbetiEkranaYaz();
+
+                        MessageBox.Show("Sohbet geçmişi yüklendi.");
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Yükleme hatası: " + ex.Message);
+                    }
+                }
+            }
+        }
+
+        private void btnTemizle_Click(object? sender, EventArgs e)
+        {
+            DialogResult sonuc = MessageBox.Show("Sohbet geçmişini temizlemek istiyor musunuz?", "Geçmişi temizle", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if(sonuc == DialogResult.Yes)
+            {
+                _chatServisi.GecmisiTemizle();
+
+                rtbSohbet.Clear();
+
+                lblDurum.Text = "Sohbet geçmişi temizlendi.";
+            }
+        }
+
+        private void cmbModel_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (cmbModel.SelectedItem == null) return;
+
+            string model = cmbModel.SelectedItem.ToString();
+
+            _chatServisi.ModelSec(model);
+
+            lblDurum.Text = "Model seçildi: " + model;
+        }
+
+        private void SohbetiEkranaYaz()
+        {
+            rtbSohbet.Clear();
+
+            foreach (var mesaj in _chatServisi.KonusmaGecmisi)
+            {
+                string gonderen = mesaj.Rol == "user" ? "Sen" : "Bot";
+
+                rtbSohbet.AppendText(gonderen + ": " + mesaj.Icerik + Environment.NewLine + Environment.NewLine);
+            }
         }
     }
 }
