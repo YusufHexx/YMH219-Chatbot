@@ -1,181 +1,310 @@
-﻿namespace Chatbot
+﻿
+namespace Chatbot
 {
     partial class Form1
     {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
             base.Dispose(disposing);
         }
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
+            pnlBaslik = new Panel();
+            lblBaslik = new Label();
+            lblAltBaslik = new Label();
+            lblDurum = new Label();
+
+            pnlAyarlar = new Panel();
+            lblModel = new Label();
+            cmbModel = new ComboBox();
+            lblSistem = new Label();
+            txtSistemTalimat = new TextBox();
+
             rtbSohbet = new RichTextBox();
+
+            pnlMesaj = new Panel();
             txtMesaj = new TextBox();
             btnGonder = new Button();
-            lblDurum = new Label();
-            cmbModel = new ComboBox();
-            lblModel = new Label();
-            txtSistemTalimat = new TextBox();
-            lblSistem = new Label();
+
             btnKaydet = new Button();
             btnYukle = new Button();
             btnTemizle = new Button();
+
+            pnlBaslik.SuspendLayout();
+            pnlAyarlar.SuspendLayout();
+            pnlMesaj.SuspendLayout();
             SuspendLayout();
+
             // 
-            // rtbSohbet
+            // pnlBaslik
             // 
-            rtbSohbet.Location = new Point(23, 79);
-            rtbSohbet.Name = "rtbSohbet";
-            rtbSohbet.Size = new Size(540, 352);
-            rtbSohbet.TabIndex = 0;
-            rtbSohbet.Text = "";
+            pnlBaslik.BackColor = Color.FromArgb(30, 41, 59);
+            pnlBaslik.Dock = DockStyle.Top;
+            pnlBaslik.Size = new Size(984, 75);
+            pnlBaslik.Controls.Add(lblBaslik);
+            pnlBaslik.Controls.Add(lblAltBaslik);
+            pnlBaslik.Controls.Add(lblDurum);
+
             // 
-            // txtMesaj
+            // lblBaslik
             // 
-            txtMesaj.Location = new Point(26, 457);
-            txtMesaj.Name = "txtMesaj";
-            txtMesaj.Size = new Size(378, 23);
-            txtMesaj.TabIndex = 1;
+            lblBaslik.AutoSize = true;
+            lblBaslik.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
+            lblBaslik.ForeColor = Color.White;
+            lblBaslik.Location = new Point(22, 8);
+            lblBaslik.Text = "Chatbot AI";
+
             // 
-            // btnGonder
+            // lblAltBaslik
             // 
-            btnGonder.Location = new Point(434, 457);
-            btnGonder.Name = "btnGonder";
-            btnGonder.Size = new Size(129, 23);
-            btnGonder.TabIndex = 2;
-            btnGonder.Text = "Gönder";
-            btnGonder.UseVisualStyleBackColor = true;
-            btnGonder.Click += btnGonder_Click;
+            lblAltBaslik.AutoSize = true;
+            lblAltBaslik.Font = new Font("Segoe UI", 9F);
+            lblAltBaslik.ForeColor = Color.FromArgb(203, 213, 225);
+            lblAltBaslik.Location = new Point(25, 43);
+            lblAltBaslik.Text = "Yerel yapay zekâ sohbet uygulaması";
+
             // 
             // lblDurum
             // 
             lblDurum.AutoSize = true;
-            lblDurum.Location = new Point(462, 61);
-            lblDurum.Name = "lblDurum";
-            lblDurum.Size = new Size(34, 15);
-            lblDurum.TabIndex = 3;
-            lblDurum.Text = "Hazır";
+            lblDurum.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblDurum.ForeColor = Color.FromArgb(74, 222, 128);
+            lblDurum.Location = new Point(835, 29);
+            lblDurum.Text = "● Hazır";
+
             // 
-            // cmbModel
+            // pnlAyarlar
             // 
-            cmbModel.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbModel.FormattingEnabled = true;
-            cmbModel.Location = new Point(94, 502);
-            cmbModel.Name = "cmbModel";
-            cmbModel.Size = new Size(121, 23);
-            cmbModel.TabIndex = 4;
-            cmbModel.SelectedIndexChanged += cmbModel_SelectedIndexChanged;
+            pnlAyarlar.BackColor = Color.White;
+            pnlAyarlar.BorderStyle = BorderStyle.FixedSingle;
+            pnlAyarlar.Location = new Point(20, 92);
+            pnlAyarlar.Size = new Size(944, 120);
+            pnlAyarlar.Anchor =
+                AnchorStyles.Top |
+                AnchorStyles.Left |
+                AnchorStyles.Right;
+
+            pnlAyarlar.Controls.Add(lblModel);
+            pnlAyarlar.Controls.Add(cmbModel);
+            pnlAyarlar.Controls.Add(lblSistem);
+            pnlAyarlar.Controls.Add(txtSistemTalimat);
+
             // 
             // lblModel
             // 
             lblModel.AutoSize = true;
-            lblModel.Location = new Point(21, 502);
-            lblModel.Name = "lblModel";
-            lblModel.Size = new Size(44, 15);
-            lblModel.TabIndex = 5;
-            lblModel.Text = "Model:";
+            lblModel.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblModel.ForeColor = Color.FromArgb(51, 65, 85);
+            lblModel.Location = new Point(18, 16);
+            lblModel.Text = "Model seçimi";
+
             // 
-            // txtSistemTalimat
+            // cmbModel
             // 
-            txtSistemTalimat.Location = new Point(26, 39);
-            txtSistemTalimat.Multiline = true;
-            txtSistemTalimat.Name = "txtSistemTalimat";
-            txtSistemTalimat.ScrollBars = ScrollBars.Vertical;
-            txtSistemTalimat.Size = new Size(352, 23);
-            txtSistemTalimat.TabIndex = 6;
-            txtSistemTalimat.Text = "Varsayılan talimat";
+            cmbModel.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbModel.Font = new Font("Segoe UI", 10F);
+            cmbModel.FormattingEnabled = true;
+            cmbModel.Location = new Point(18, 42);
+            cmbModel.Size = new Size(250, 25);
+            cmbModel.SelectedIndexChanged += cmbModel_SelectedIndexChanged;
+
             // 
             // lblSistem
             // 
             lblSistem.AutoSize = true;
-            lblSistem.Location = new Point(26, 21);
-            lblSistem.Name = "lblSistem";
-            lblSistem.Size = new Size(89, 15);
-            lblSistem.TabIndex = 7;
-            lblSistem.Text = "Sistem Talimatı:";
+            lblSistem.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblSistem.ForeColor = Color.FromArgb(51, 65, 85);
+            lblSistem.Location = new Point(300, 16);
+            lblSistem.Text = "Sistem talimatı";
+
+            // 
+            // txtSistemTalimat
+            // 
+            txtSistemTalimat.Font = new Font("Segoe UI", 10F);
+            txtSistemTalimat.Multiline = true;
+            txtSistemTalimat.ScrollBars = ScrollBars.Vertical;
+            txtSistemTalimat.Location = new Point(300, 42);
+            txtSistemTalimat.Size = new Size(620, 60);
+            txtSistemTalimat.Anchor =
+                AnchorStyles.Top |
+                AnchorStyles.Left |
+                AnchorStyles.Right;
+
+            // 
+            // rtbSohbet
+            // 
+            rtbSohbet.BackColor = Color.FromArgb(248, 250, 252);
+            rtbSohbet.BorderStyle = BorderStyle.FixedSingle;
+            rtbSohbet.Font = new Font("Segoe UI", 11F);
+            rtbSohbet.ForeColor = Color.FromArgb(30, 41, 59);
+            rtbSohbet.Location = new Point(20, 230);
+            rtbSohbet.Size = new Size(944, 395);
+            rtbSohbet.Anchor =
+                AnchorStyles.Top |
+                AnchorStyles.Bottom |
+                AnchorStyles.Left |
+                AnchorStyles.Right;
+
+            rtbSohbet.ReadOnly = true;
+            rtbSohbet.DetectUrls = false;
+            rtbSohbet.HideSelection = false;
+            rtbSohbet.TabStop = false;
+
+            // 
+            // pnlMesaj
+            // 
+            pnlMesaj.BackColor = Color.White;
+            pnlMesaj.BorderStyle = BorderStyle.FixedSingle;
+            pnlMesaj.Location = new Point(20, 640);
+            pnlMesaj.Size = new Size(944, 55);
+            pnlMesaj.Anchor =
+                AnchorStyles.Bottom |
+                AnchorStyles.Left |
+                AnchorStyles.Right;
+
+            pnlMesaj.Controls.Add(txtMesaj);
+            pnlMesaj.Controls.Add(btnGonder);
+
+            // 
+            // txtMesaj
+            // 
+            txtMesaj.Font = new Font("Segoe UI", 11F);
+            txtMesaj.BorderStyle = BorderStyle.FixedSingle;
+            txtMesaj.Location = new Point(12, 13);
+            txtMesaj.Size = new Size(790, 27);
+            txtMesaj.Anchor =
+                AnchorStyles.Top |
+                AnchorStyles.Left |
+                AnchorStyles.Right;
+
+            // 
+            // btnGonder
+            // 
+            btnGonder.BackColor = Color.FromArgb(37, 99, 235);
+            btnGonder.FlatStyle = FlatStyle.Flat;
+            btnGonder.FlatAppearance.BorderSize = 0;
+            btnGonder.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnGonder.ForeColor = Color.White;
+            btnGonder.Location = new Point(815, 9);
+            btnGonder.Size = new Size(115, 35);
+            btnGonder.Text = "Gönder";
+            btnGonder.UseVisualStyleBackColor = false;
+            btnGonder.Anchor =
+                AnchorStyles.Top |
+                AnchorStyles.Right;
+            btnGonder.Click += btnGonder_Click;
+
             // 
             // btnKaydet
             // 
-            btnKaydet.Location = new Point(26, 564);
-            btnKaydet.Name = "btnKaydet";
-            btnKaydet.Size = new Size(100, 23);
-            btnKaydet.TabIndex = 8;
+            btnKaydet.BackColor = Color.FromArgb(37, 99, 235);
+            btnKaydet.FlatStyle = FlatStyle.Flat;
+            btnKaydet.FlatAppearance.BorderSize = 0;
+            btnKaydet.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnKaydet.ForeColor = Color.White;
+            btnKaydet.Location = new Point(20, 715);
+            btnKaydet.Size = new Size(145, 32);
             btnKaydet.Text = "Geçmişi Kaydet";
-            btnKaydet.UseVisualStyleBackColor = true;
+            btnKaydet.UseVisualStyleBackColor = false;
+            btnKaydet.Anchor =
+                AnchorStyles.Bottom |
+                AnchorStyles.Left;
             btnKaydet.Click += btnKaydet_Click;
+
             // 
             // btnYukle
             // 
-            btnYukle.Location = new Point(276, 564);
-            btnYukle.Name = "btnYukle";
-            btnYukle.Size = new Size(102, 25);
-            btnYukle.TabIndex = 9;
+            btnYukle.BackColor = Color.FromArgb(71, 85, 105);
+            btnYukle.FlatStyle = FlatStyle.Flat;
+            btnYukle.FlatAppearance.BorderSize = 0;
+            btnYukle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnYukle.ForeColor = Color.White;
+            btnYukle.Location = new Point(180, 715);
+            btnYukle.Size = new Size(145, 32);
             btnYukle.Text = "Geçmişi Yükle";
-            btnYukle.UseVisualStyleBackColor = true;
+            btnYukle.UseVisualStyleBackColor = false;
+            btnYukle.Anchor =
+                AnchorStyles.Bottom |
+                AnchorStyles.Left;
             btnYukle.Click += btnYukle_Click;
+
             // 
             // btnTemizle
             // 
-            btnTemizle.Location = new Point(461, 564);
-            btnTemizle.Name = "btnTemizle";
-            btnTemizle.Size = new Size(102, 26);
-            btnTemizle.TabIndex = 10;
+            btnTemizle.BackColor = Color.FromArgb(220, 38, 38);
+            btnTemizle.FlatStyle = FlatStyle.Flat;
+            btnTemizle.FlatAppearance.BorderSize = 0;
+            btnTemizle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnTemizle.ForeColor = Color.White;
+            btnTemizle.Location = new Point(819, 715);
+            btnTemizle.Size = new Size(145, 32);
             btnTemizle.Text = "Geçmişi Temizle";
-            btnTemizle.UseVisualStyleBackColor = true;
+            btnTemizle.UseVisualStyleBackColor = false;
+            btnTemizle.Anchor =
+                AnchorStyles.Bottom |
+                AnchorStyles.Right;
             btnTemizle.Click += btnTemizle_Click;
+
             // 
             // Form1
             // 
             AcceptButton = btnGonder;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(568, 633);
-            Controls.Add(btnTemizle);
-            Controls.Add(btnYukle);
-            Controls.Add(btnKaydet);
-            Controls.Add(lblSistem);
-            Controls.Add(txtSistemTalimat);
-            Controls.Add(lblModel);
-            Controls.Add(cmbModel);
-            Controls.Add(lblDurum);
-            Controls.Add(btnGonder);
-            Controls.Add(txtMesaj);
+            BackColor = Color.FromArgb(241, 245, 249);
+            ClientSize = new Size(984, 770);
+            MinimumSize = new Size(850, 650);
+            Font = new Font("Segoe UI", 9F);
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Chatbot AI";
+
+            Controls.Add(pnlBaslik);
+            Controls.Add(pnlAyarlar);
             Controls.Add(rtbSohbet);
-            Name = "Form1";
-            Text = "Form1";
+            Controls.Add(pnlMesaj);
+            Controls.Add(btnKaydet);
+            Controls.Add(btnYukle);
+            Controls.Add(btnTemizle);
+
+            pnlBaslik.ResumeLayout(false);
+            pnlBaslik.PerformLayout();
+            pnlAyarlar.ResumeLayout(false);
+            pnlAyarlar.PerformLayout();
+            pnlMesaj.ResumeLayout(false);
+            pnlMesaj.PerformLayout();
+
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
+        private Panel pnlBaslik;
+        private Label lblBaslik;
+        private Label lblAltBaslik;
+        private Label lblDurum;
+
+        private Panel pnlAyarlar;
+        private Label lblModel;
+        private ComboBox cmbModel;
+        private Label lblSistem;
+        private TextBox txtSistemTalimat;
+
         private RichTextBox rtbSohbet;
+
+        private Panel pnlMesaj;
         private TextBox txtMesaj;
         private Button btnGonder;
-        private Label lblDurum;
-        private ComboBox cmbModel;
-        private Label lblModel;
-        private TextBox txtSistemTalimat;
-        private Label lblSistem;
+
         private Button btnKaydet;
         private Button btnYukle;
         private Button btnTemizle;

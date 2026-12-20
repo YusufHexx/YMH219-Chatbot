@@ -40,7 +40,7 @@ namespace Chatbot
 
             lblDurum.Text = "Yanıt hazırlıyor...";
 
-            rtbSohbet.AppendText("Sen: " + mesaj + Environment.NewLine + Environment.NewLine);
+            SohbeteYaz("Sen: " + mesaj + Environment.NewLine + Environment.NewLine);
 
             txtMesaj.Clear();
 
@@ -50,7 +50,7 @@ namespace Chatbot
 
                 string yanit = await _chatServisi.MesajGonderAsync(mesaj);
 
-                rtbSohbet.AppendText("Bot: " + yanit + Environment.NewLine + Environment.NewLine);
+                SohbeteYaz("Sen: " + yanit + Environment.NewLine + Environment.NewLine);
 
                 lblDurum.Text = "Yanıt alındı.";
             }
@@ -160,8 +160,19 @@ namespace Chatbot
             {
                 string gonderen = mesaj.Rol == "user" ? "Sen" : "Bot";
 
-                rtbSohbet.AppendText(gonderen + ": " + mesaj.Icerik + Environment.NewLine + Environment.NewLine);
+                SohbeteYaz(gonderen + ": " + mesaj.Icerik + Environment.NewLine + Environment.NewLine);
             }
+        }
+
+        private void SohbeteYaz(string mesaj)
+        {
+            rtbSohbet.AppendText(mesaj);
+
+            // İmleci metnin sonuna taşı
+            rtbSohbet.SelectionStart = rtbSohbet.TextLength;
+
+            // Otomatik aşağı kaydır
+            rtbSohbet.ScrollToCaret();
         }
     }
 }
